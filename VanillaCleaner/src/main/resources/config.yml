@@ -1,0 +1,115 @@
+# ====================================================== #
+#             VanillaCleaner Configuration               #
+#     Очистка и оптимизация дропа в стиле VanillaLand    #
+# ====================================================== #
+
+settings:
+  # Время жизни выброшенного предмета на полу (в секундах). По умолчанию: 180 сек.
+  default-lifetime-seconds: 180
+
+  # Переопределение времени жизни для конкретных материалов (секунды).
+  # Пример:
+  #   ROTTEN_FLESH: 60
+  #   NETHERRACK: 90
+  item-lifetimes: {}
+
+  # Миры, в которых очистка и голограммы отключены
+  world-blacklist:
+    - "blacklist-world"
+
+hologram:
+  # Показывать ли таймер до удаления над предметом (без названия самого предмета)
+  enabled: true
+
+  # Показывать таймер только когда до удаления осталось <= N секунд (0 = показывать сразу)
+  show-only-last-seconds: 0
+
+  # Оптимизация сети: обновлять и показывать таймер, только если рядом есть игрок (в блоках, 0 = всегда)
+  view-distance: 28.0
+
+  # Формат времени: mmss (2:59) или seconds (179с)
+  time-format: "mmss"
+
+  # Оформление в цветах VanillaLand (MiniMessage). Доступны плейсхолдеры: <time>, <amount>
+  format-single: "<#FF7171>✖ <#FFFAFA><time>"
+  format-stack: "<#FF7171>✖ <#FFFAFA><time> <#A9A9A9>(×<amount>)"
+
+optimization:
+  # Лимит выброшенных предметов на один чанк (0 = без лимита).
+  # При превышении удаляются самые старые незащищённые предметы — защищает TPS от ферм и взрывов.
+  max-items-per-chunk: 64
+
+  # Защищать переименованные игроками предметы от досрочной чистки при переполнении чанка
+  protect-named-on-overflow: true
+
+  # Предметы, которые не удаляются первыми при переполнении чанка
+  protected-materials:
+    - SHULKER_BOX
+    - WHITE_SHULKER_BOX
+    - ORANGE_SHULKER_BOX
+    - MAGENTA_SHULKER_BOX
+    - LIGHT_BLUE_SHULKER_BOX
+    - YELLOW_SHULKER_BOX
+    - LIME_SHULKER_BOX
+    - PINK_SHULKER_BOX
+    - GRAY_SHULKER_BOX
+    - LIGHT_GRAY_SHULKER_BOX
+    - CYAN_SHULKER_BOX
+    - PURPLE_SHULKER_BOX
+    - BLUE_SHULKER_BOX
+    - BROWN_SHULKER_BOX
+    - GREEN_SHULKER_BOX
+    - RED_SHULKER_BOX
+    - BLACK_SHULKER_BOX
+    - ELYTRA
+    - TOTEM_OF_UNDYING
+    - BEACON
+    - NETHER_STAR
+    - DRAGON_EGG
+    - TRIDENT
+    - MACE
+    - NETHERITE_SWORD
+    - NETHERITE_PICKAXE
+    - NETHERITE_AXE
+    - NETHERITE_SHOVEL
+    - NETHERITE_HOE
+    - NETHERITE_HELMET
+    - NETHERITE_CHESTPLATE
+    - NETHERITE_LEGGINGS
+    - NETHERITE_BOOTS
+
+effects:
+  particles:
+    enabled: true
+    type: "CRIT"
+    count: 8
+    # Спавнить частицы только если игрок в пределах этого радиуса (оптимизация)
+    radius: 24.0
+  sound:
+    enabled: true
+    name: "ENTITY_ITEM_PICKUP"
+    volume: 0.25
+    pitch: 1.35
+    radius: 7.0
+
+messages:
+  prefix: "<gradient:#EE4A00:#EE6D30><b>VanillaCleaner</b></gradient> <#A9A9A9>» "
+  no-permission: "<#FF7171>✖ Недостаточно прав для использования этой команды."
+  usage:
+    - "<gradient:#EE4A00:#F07A2E>✦ <#FFB35C>VanillaCleaner"
+    - " <#A9A9A9>• <#FFFAFA>/vc clear [мир] <#A9A9A9>— очистить предметы с пола"
+    - " <#A9A9A9>• <#FFFAFA>/vc purge <радиус> <#A9A9A9>— очистить предметы рядом с собой"
+    - " <#A9A9A9>• <#FFFAFA>/vc stats <#A9A9A9>— статистика, чанки и TPS"
+    - " <#A9A9A9>• <#FFFAFA>/vc reload <#A9A9A9>— перезагрузить config.yml"
+  cleared: "<#8FE38F>✔ Очищено предметов с пола: <#FFB35C><b><count></b>"
+  cleared-world: "<#8FE38F>✔ В мире <#FFB35C><world> <#8FE38F>очищено предметов: <#FFB35C><b><count></b>"
+  purged: "<#8FE38F>✔ В радиусе <#FFB35C><radius> <#8FE38F>бл. очищено предметов: <#FFB35C><b><count></b>"
+  unknown-world: "<#FF7171>✖ Мир <#FFFAFA><world> <#FF7171>не найден."
+  invalid-radius: "<#FF7171>✖ Укажите радиус от 1 до 500."
+  player-only: "<#FF7171>✖ Эта подкоманда доступна только игроку."
+  reloaded: "<#8FE38F>✔ Конфигурация <gradient:#EE4A00:#F07A2E>VanillaCleaner</gradient> <#8FE38F>перезагружена."
+  stats-header: "<gradient:#EE4A00:#F07A2E>✦ <#FFB35C>Статистика VanillaCleaner"
+  stats-summary: " <#A9A9A9>• На полу: <#FFFAFA><tracked> <#A9A9A9>| Удалено всего: <#FFFAFA><cleaned> <#A9A9A9>| От чанк-лимита: <#FFFAFA><overflow> <#A9A9A9>| TPS: <#8FE38F><tps>"
+  stats-chunks-header: " <#A9A9A9>• Топ чанков по дропу:"
+  stats-chunk-line: "   <#FFB35C><world> <#A9A9A9>(<cx>, <cz>): <#FFFAFA><count> шт."
+  stats-no-chunks: "   <#A9A9A9>Активных предметов на полу нет."
